@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --pink-barbie: #ff7494;
+    --pink-soft: #ffb5c6;
+    --pink-bg: #fff0f3;
+    --peach: #ffdac1;
+    --mint-dark: #6b8e23;
+    --mint-light: #e2f0d9;
+    --text-main: #5a4a4d;
+    --text-muted: #887a7c;
+    /* Efek Glassmorphism */
+    --white-glass: rgba(255, 255, 255, 0.65);
+    --white-glass-hover: rgba(255, 255, 255, 0.85);
+    --shadow-soft: 0 12px 35px rgba(255, 116, 148, 0.15);
+    --border-glass: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url('garden_bg.gif');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed;
+    margin: 0;
+    padding: 20px; 
+}
+
+center h1 {
+    color: var(--pink-barbie);
+    text-shadow: 3px 3px 0px rgba(255,255,255,0.9), 6px 6px 15px rgba(255, 116, 148, 0.2);
+    font-size: 3.5rem;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+center p {
+    background: white;
+    display: inline-block;
+    padding: 8px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: var(--pink-barbie);
+    box-shadow: var(--shadow-soft);
+    font-size: 0.95rem;
+    border: var(--border-glass);
+}
+
+nav {
+    background: var(--white-glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 12px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    border: var(--border-glass);
+    box-shadow: var(--shadow-soft);
+    margin: 30px auto 40px auto;
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    max-width: 800px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 40px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 0.95rem;
+}
+
+nav a:hover, nav a:active {
+    background: var(--pink-barbie);
+    color: white;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 116, 148, 0.3);
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--white-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 35px;
+    padding: 30px;
+    border: var(--border-glass);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 116, 148, 0.25);
+    background: var(--white-glass-hover);
+}
+
+.card-large { 
+    grid-column: span 2; 
+    background: linear-gradient(135deg, rgba(255, 240, 243, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+}
+
+.card-full { 
+    grid-column: span 3; 
+}
+
+h2, h3 {
+    margin-top: 0;
+    color: var(--pink-barbie);
+}
+
+.card-large h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.card-large p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+.table-container { 
+    background: rgba(255, 255, 255, 0.5); 
+    border-radius: 25px; 
+    padding: 15px; 
+    margin-top: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+table { 
+    width: 100%; 
+    border-collapse: separate; 
+    border-spacing: 0 8px;
+    margin-top: 5px; 
+}
+
+th {
+    background: var(--pink-soft);
+    color: white;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+th:first-child { border-radius: 15px 0 0 15px; }
+th:last-child { border-radius: 0 15px 15px 0; }
+
+td { 
+    padding: 15px; 
+    background: white;
+    font-weight: 600; 
+    color: var(--text-main);
+    transition: 0.2s;
+}
+
+td:first-child { border-radius: 15px 0 0 15px; }
+td:last-child { border-radius: 0 15px 15px 0; }
+
+tr:hover td { 
+    background: var(--pink-bg); 
+    color: var(--pink-barbie); 
+    transform: scale(1.01);
+}
+
+.input-group { 
+    margin-bottom: 18px; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.input-group label {
+    font-weight: 700; 
+    color: var(--pink-barbie); 
+    margin-bottom: 8px; 
+    font-size: 0.95rem;
+}
+
+input, select, textarea {
+    padding: 14px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.7);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-main);
+    font-weight: 600;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+}
+
+input:focus, select:focus, textarea:focus { 
+    border-color: var(--pink-barbie); 
+    background: white;
+    box-shadow: 0 0 15px rgba(255, 116, 148, 0.15); 
+}
+
+.status-badge {
+    background: var(--peach);
+    color: #b5651d;
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-main, button {
+    background: linear-gradient(135deg, var(--pink-barbie) 0%, #ff5c7c 100%);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 116, 148, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-main:hover, button:hover { 
+    background: linear-gradient(135deg, #ff5c7c 0%, var(--pink-barbie) 100%);
+    transform: translateY(-3px) scale(1.05); 
+    box-shadow: 0 12px 25px rgba(255, 116, 148, 0.4);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-up { 
+    animation: fadeInUp 0.6s ease-out forwards; 
+}
